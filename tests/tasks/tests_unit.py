@@ -193,12 +193,14 @@ class TestHarvestRegistries(TestCase):
     ):
         """test_harvest_registries_continues_after_exception"""
         mock_datetime_now.return_value = None
-        registry1 = MagicMock(name="registry1")
+        registry1 = MagicMock()
+        registry1.name = "registry1"
         registry1.harvest = True
         registry1.is_harvesting = False
         registry1.last_update = None
         registry1.harvest_rate = 30
-        registry2 = MagicMock(name="registry2")
+        registry2 = MagicMock()
+        registry2.name = "registry2"
         registry2.harvest = True
         registry2.is_harvesting = False
         registry2.last_update = None

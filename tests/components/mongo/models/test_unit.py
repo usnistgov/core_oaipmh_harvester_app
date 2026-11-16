@@ -109,7 +109,9 @@ class TestMongoOaiRecordContent(TestCase):
             MongoOaiRecord,
         )
 
-        mock_mongo_oai_record = MagicMock(id=1, content="<tag></tag>")
+        mock_mongo_oai_record = MagicMock()
+        mock_mongo_oai_record.id = 1
+        mock_mongo_oai_record.content = "<tag></tag>"
         mock_get_by_id.return_value = mock_mongo_oai_record
 
         mongo_oai_record = MongoOaiRecord()

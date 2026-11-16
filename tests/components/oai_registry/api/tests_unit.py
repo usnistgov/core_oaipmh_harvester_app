@@ -787,8 +787,11 @@ class TestUpdateRegistryInfo(DjangoTestCase):
         self, mock_mf_api, mock_verbs_api, mock_identify_api
     ):
         mock_identify_api.upsert.return_value = None
+        mock_response = MagicMock()
+        mock_response.repository_name = "Test Registry"
+        mock_response.description = ""
         mock_verbs_api.identify_as_object.return_value = (
-            MagicMock(repository_name="Test Registry", description=""),
+            mock_response,
             status.HTTP_200_OK,
         )
         mock_verbs_api.list_metadata_formats_as_object.return_value = (
@@ -1073,7 +1076,9 @@ class TestHarvestRegistry(DjangoTestCase):
             raw={},
             hash="abc",
         )
-        mock_response = MagicMock(status_code=200, data=[])
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.data = []
         mock_verbs_api.list_records.return_value = (
             mock_response,
             "same-token",
@@ -1151,7 +1156,9 @@ class TestHarvestRegistry(DjangoTestCase):
             raw={},
             hash="abc",
         )
-        mock_response = MagicMock(status_code=200, data=[])
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.data = []
 
         def side_effect(*args, **kwargs):
             token = kwargs.get("resumption_token")
@@ -1177,8 +1184,11 @@ class TestHarvestRegistry(DjangoTestCase):
         self, mock_verbs_api, mock_mf_api
     ):
         mock_mf_api.get_all_to_harvest_by_registry_id.return_value = []
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.data = []
         mock_verbs_api.list_records.return_value = (
-            MagicMock(status_code=200, data=[]),
+            mock_response,
             None,
         )
 
